@@ -54,6 +54,8 @@ func DaemonsetIsReady(kv *v1.KubeVirt, daemonset *appsv1.DaemonSet, stores Store
 		isReady := IsVirtHandlerReady(kv, stores, daemonset)
 		if !isReady {
 			log.Log.V(4).Infof("DaemonSet %v not ready yet", daemonset.Name)
+		} else {
+			log.Log.Warningf("DaemonSet %v has no scheduled pods (DesiredNumberScheduled == 0); its node selector may not match any nodes", daemonset.Name)
 		}
 		return isReady
 	}
