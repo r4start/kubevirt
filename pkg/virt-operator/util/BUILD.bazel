@@ -37,6 +37,7 @@ go_test(
         "client_test.go",
         "config_test.go",
         "readycheck_test.go",
+        "selectors_test.go",
         "util_suite_test.go",
     ],
     embed = [":go_default_library"],
